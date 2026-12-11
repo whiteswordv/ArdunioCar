@@ -1,0 +1,56 @@
+#include <Arduino.h>
+#include "sensor.hpp"
+
+namespace SensorUtils
+{
+
+    LightSensor::LightSensor(uint8_t pin, int tolerance) : input_pin(pin), tolerance(tolerance)
+    {
+        pinMode(input_pin, INPUT);
+    }
+
+    void LightSensor::set_tolerance(int tolerance)
+    {
+        this->tolerance = tolerance;
+    }
+
+    int LightSensor::get_tolerance()
+    {
+        return tolerance;
+    }
+
+    int LightSensor::get()
+    {
+        return analogRead(input_pin);
+    }
+
+    bool LightSensor::get_detected()
+    {
+        return analogRead(input_pin) > tolerance;
+    }
+
+    UltraSonicSensor::UltraSonicSensor(const uint8_t echo_pin, const uint8_t trigger_pin) : echo_pin(echo_pin), trigger_pin(trigger_pin)
+    {
+        pinMode(echo_pin, INPUT);
+        pinMode(trigger_pin, OUTPUT);
+
+        digitalWrite(trigger_pin, LOW);
+    }
+
+    float UltraSonicSensor::get_distance()
+    {
+        digitalWrite(trigger_pin, HIGH);
+        float time = pulseIn(echo_pin, HIGH);
+        digitalWrite(trigger_pin, LOW);
+
+        // cm/s
+        float distance = (time * 0.032) / 2;
+
+        return distance;
+    }
+
+    bool UltraSonicSensor::is_object_detected()
+    {
+        return digitalRead(echo_pin) == HIGH;
+    }
+}
