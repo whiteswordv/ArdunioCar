@@ -1,24 +1,24 @@
 #pragma once
 
 #include <Arduino.h>
-
 namespace MotorUtils
 {
-
     class Motor
     {
     private:
         const uint8_t enable_pin;
         const uint8_t input_pin_one;
         const uint8_t input_pin_two;
-        const int max_applied_pwm = 255;
+        const float conversion_factor;
 
     public:
-        Motor(const uint8_t enable_pin, uint8_t input_pin_one, const uint8_t input_pin_two);
+        Motor(const float conversion, const uint8_t enable_pin, uint8_t input_pin_one, const uint8_t input_pin_two);
 
         ~Motor();
 
         void set(float dutycycle);
+
+        void set_velocity(float cm_per_sec);
 
         void stop(void);
 
@@ -27,15 +27,19 @@ namespace MotorUtils
         int get_raw_pwm(void);
     };
 
-    class Servo
-    {
-    private:
-    public:
-        const uint8_t pin;
+    // class Servo
+    // {
+    // private:
+    //     const uint8_t servo_pin;
 
-        Servo(const uint8_t pin);
+    // public:
+    //     Servo(const uint8_t servo_pin);
 
-        ~Servo();
-    };
+    //     void set_angle(float degree);
+
+    //     int get_angle();
+
+    //     int get_raw_pwm();
+    // };
 
 }

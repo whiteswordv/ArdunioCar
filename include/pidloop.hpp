@@ -26,6 +26,6 @@ namespace PIDUtils
     public:
         PIDLoopController(const PIDGains pid, float (*feedback)());
 
-        float PIDLoopController::calculate(float setpoint, float dt);
+        float calculate(float setpoint, float dt);
     };
 }

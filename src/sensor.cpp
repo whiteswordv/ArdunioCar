@@ -39,12 +39,16 @@ namespace SensorUtils
 
     float UltraSonicSensor::get_distance()
     {
+        digitalWrite(trigger_pin, LOW);
+        delayMicroseconds(2);
         digitalWrite(trigger_pin, HIGH);
-        float time = pulseIn(echo_pin, HIGH);
+        delayMicroseconds(10);
         digitalWrite(trigger_pin, LOW);
 
-        // cm/s
-        float distance = (time * 0.032) / 2;
+        float time = pulseIn(echo_pin, HIGH);
+
+        // cm
+        float distance = (time * 0.0343) / 2;
 
         return distance;
     }
