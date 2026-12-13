@@ -1,4 +1,5 @@
 #include <Arduino.h>
+#include <Wire.h>
 #include "sensor.hpp"
 
 namespace SensorUtils
@@ -26,7 +27,7 @@ namespace SensorUtils
 
     bool LightSensor::get_detected()
     {
-        return analogRead(input_pin) > tolerance;
+        return analogRead(input_pin) < tolerance;
     }
 
     UltraSonicSensor::UltraSonicSensor(const uint8_t echo_pin, const uint8_t trigger_pin) : echo_pin(echo_pin), trigger_pin(trigger_pin)
@@ -45,7 +46,7 @@ namespace SensorUtils
         delayMicroseconds(10);
         digitalWrite(trigger_pin, LOW);
 
-        float time = pulseIn(echo_pin, HIGH, 30000UL);
+        float time = pulseIn(echo_pin, HIGH);
 
         // cm
         float distance = (time * 0.0343) / 2;
@@ -57,4 +58,20 @@ namespace SensorUtils
     {
         return digitalRead(echo_pin) == HIGH;
     }
+
+    Gyro::Gyro(const uint8_t address) : address(address)
+    {
+        Wire.begin(address);
+    }
+
+    Gyro::~Gyro(void)
+    {
+        Wire.end();
+    }
+
+    CoordFrame Gyro::get_coord_frame(void)
+    {
+        return;
+    }
+
 }

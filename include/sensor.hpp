@@ -1,6 +1,7 @@
 #pragma once
 
 #include <Arduino.h>
+#include <Wire.h>
 
 namespace SensorUtils
 {
@@ -33,6 +34,25 @@ namespace SensorUtils
         float get_distance(void);
 
         bool is_object_detected(void);
+    };
+
+    struct CoordFrame
+    {
+        float x;
+        float y;
+        float z;
+    };
+
+    class Gyro
+    {
+        const uint8_t address;
+
+    public:
+        Gyro(const uint8_t address);
+
+        ~Gyro();
+
+        CoordFrame get_coord_frame(void);
     };
 
 }
