@@ -45,7 +45,7 @@ namespace SensorUtils
         delayMicroseconds(10);
         digitalWrite(trigger_pin, LOW);
 
-        float time = pulseIn(echo_pin, HIGH);
+        float time = pulseIn(echo_pin, HIGH, 30000UL);
 
         // cm
         float distance = (time * 0.0343) / 2;
