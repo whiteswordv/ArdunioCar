@@ -1,0 +1,66 @@
+#include <Servo.h>
+#include "sensor.hpp"
+#include "kinematics.hpp"
+#include "operations.hpp"
+
+const float distance_threshold = 500.0f;
+const float reroute_distance_threshold = 200.0f;
+
+float Operations::get_reroute_rotation(SensorUtils::UltraSonicSensor *ultra, Servo *servo)
+{
+    float rotation = 0.5;
+
+    servo->write(0);
+
+    delay(150);
+
+    float left_distance = ultra->get_distance();
+
+    delay(150);
+
+    servo->write(180);
+
+    delay(150);
+
+    float right_distance = ultra->get_distance();
+
+    delay(150);
+
+    servo->write(90);
+
+    delay(150);
+
+    if (right_distance < left_distance) // left
+        return -rotation;
+
+    return rotation;
+}
+
+// cm/s
+const float full_speed = 500.0f;
+const float slow_speed = 250.0f;
+
+Kinematics::Velocity Operations::get_drive_velocity(SensorUtils::UltraSonicSensor *ultra, Servo *servo)
+{
+    float distance = ultra->get_distance();
+
+    bool past_threshold = distance_threshold > distance;
+    bool should_reroute = reroute_distance_threshold > distance;
+
+    if (should_reroute)
+    {
+        float rotation = get_reroute_rotation(ultra, servo);
+
+        servo->write(90);
+
+        return Kinematics::Velocity{
+            2 * (-distance * 100), 0.0f, rotation};
+    }
+
+    if (past_threshold)
+        return Kinematics::Velocity{
+            slow_speed * (distance / distance_threshold), 0.0f, 0.0f};
+
+    return Kinematics::Velocity{
+        full_speed, 0.0f, 0.0f};
+}

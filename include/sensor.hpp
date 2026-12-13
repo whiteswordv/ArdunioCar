@@ -5,14 +5,14 @@
 
 namespace SensorUtils
 {
-    class LightSensor
+    class AnalogSensor
     {
     private:
         const uint8_t input_pin;
         int tolerance;
 
     public:
-        LightSensor(uint8_t pin, int tolerance);
+        AnalogSensor(uint8_t pin, int tolerance);
 
         void set_tolerance(int tolerance);
 
@@ -27,13 +27,14 @@ namespace SensorUtils
     {
     private:
         const uint8_t echo_pin, trigger_pin;
+        const float threshold;
 
     public:
-        UltraSonicSensor(const uint8_t echo_pin, const uint8_t trigger_pin);
+        UltraSonicSensor(const uint8_t echo_pin, const uint8_t trigger_pin, const float threshold);
 
         float get_distance(void);
 
-        bool is_object_detected(void);
+        bool get_detected(void);
     };
 
     struct CoordFrame
@@ -54,5 +55,4 @@ namespace SensorUtils
 
         CoordFrame get_coord_frame(void);
     };
-
 }
