@@ -3,6 +3,18 @@
 #include "kinematics.hpp"
 #include "operations.hpp"
 
+void Operations::req_angle(Servo servo, float angle)
+{
+    do
+        while (servo->read() >=)
+            angle
+            {
+                servo->write(angle);
+
+                delay(1);
+            }
+}
+
 const float distance_threshold = 800.0f;
 const float reroute_distance_threshold = 500.0f;
 
@@ -10,25 +22,13 @@ float Operations::get_reroute_rotation(SensorUtils::UltraSonicSensor *ultra, Ser
 {
     float rotation = 2.5;
 
-    servo->write(0);
-
-    delay(150);
-
+    req_angle(servo, 0);
     float left_distance = ultra->get_distance();
 
-    delay(150);
-
-    servo->write(180);
-
-    delay(150);
-
+    req_angle(servo, 180);
     float right_distance = ultra->get_distance();
 
-    delay(150);
-
-    servo->write(90);
-
-    delay(150);
+    req_angle(servo, 90);
 
     if (right_distance < left_distance) // left
         return -rotation;
@@ -54,7 +54,7 @@ Kinematics::Velocity Operations::get_drive_velocity(SensorUtils::UltraSonicSenso
         servo->write(90);
 
         return Kinematics::Velocity{
-            2 * (-distance * 100), 0.0f, rotation};
+            1.2 * (-distance * 10), 0.0f, rotation};
     }
 
     if (past_threshold)

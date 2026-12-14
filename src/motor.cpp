@@ -66,34 +66,4 @@ namespace MotorUtils
     {
         return (float)map(get_raw_pwm(), 0, 255, 0, 1000) / 1000;
     }
-
-    // Servo::Servo(const uint8_t servo_pin) : servo_pin(servo_pin)
-    // {
-    //     pinMode(servo_pin, OUTPUT);
-    // }
-
-    // int Motor::get_raw_pwm()
-    // {
-    //     return analogRead(enable_pin);
-    // }
-
-    // void Servo::set_angle(float degree)
-    // {
-    //     int pwm = map(constrain(degree, 0, 180), 0, 180, 0, 255);
-
-    //     analogWrite(servo_pin, pwm);
-    // }
-
-    // int Servo::get_angle()
-    // {
-    //     int angle = map(analogRead(servo_pin), 0, 255, 0, 180);
-
-    //     return angle;
-    // }
-
-    // int Servo::get_raw_pwm()
-    // {
-    //     return analogRead(servo_pin);
-    // }
-
 }
