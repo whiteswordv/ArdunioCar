@@ -3,16 +3,14 @@
 #include "kinematics.hpp"
 #include "operations.hpp"
 
-void Operations::req_angle(Servo servo, float angle)
+void Operations::req_angle(Servo *servo, int angle)
 {
-    do
-        while (servo->read() >=)
-            angle
-            {
-                servo->write(angle);
+    while (servo->read() >= angle)
+    {
+        servo->write(angle);
 
-                delay(1);
-            }
+        delay(1);
+    };
 }
 
 const float distance_threshold = 800.0f;
