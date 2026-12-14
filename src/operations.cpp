@@ -49,8 +49,6 @@ Kinematics::Velocity Operations::get_drive_velocity(SensorUtils::UltraSonicSenso
     {
         float rotation = get_reroute_rotation(ultra, servo);
 
-        servo->write(90);
-
         return Kinematics::Velocity{
             1.2 * (-distance * 10), 0.0f, rotation};
     }
