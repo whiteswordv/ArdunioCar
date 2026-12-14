@@ -3,12 +3,12 @@
 #include "kinematics.hpp"
 #include "operations.hpp"
 
-const float distance_threshold = 500.0f;
-const float reroute_distance_threshold = 200.0f;
+const float distance_threshold = 800.0f;
+const float reroute_distance_threshold = 500.0f;
 
 float Operations::get_reroute_rotation(SensorUtils::UltraSonicSensor *ultra, Servo *servo)
 {
-    float rotation = 0.5;
+    float rotation = 2.5;
 
     servo->write(0);
 
