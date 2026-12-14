@@ -10,7 +10,7 @@ SensorUtils::Gyro gyro = new SensorUtils::Gyro(8);
 
 // 66 is the diameter
 const float conversion = PI * 66.0;
-const float track_width = 180.0;
+const float track_width = 90.0;
 
 // motors
 MotorUtils::Motor *left_motor = new MotorUtils::Motor(conversion, 6, 5, 4);
