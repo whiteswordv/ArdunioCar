@@ -38,12 +38,17 @@ void setup(void)
     Serial.begin(9600);
     Wire.begin();
     servo->attach(13);
+
+    right_motor->set_inverted(true);
 }
 
 void loop(void)
 {
-    Kinematics::Velocity v = Operations::get_drive_velocity(ultra, servo);
+    // Kinematics::Velocity v = Operations::get_drive_velocity(ultra, servo);
 
-    drive.drive(v);
-    drive.update();
+    // drive.drive(v);
+    // drive.update();
+
+    left_motor->set(1.0);
+    right_motor->set(1.0);
 }

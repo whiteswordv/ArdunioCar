@@ -18,9 +18,11 @@ namespace MotorUtils
 
     void Motor::set(float dutycycle)
     {
-        int pwm = map(abs(dutycycle * 1000), 0, 1000, 0, 255);
+        float duty = inverted ? -dutycycle : dutycycle;
 
-        if (MathUtils::sign(dutycycle) == 1.0)
+        int pwm = map(abs(duty * 1000), 0, 1000, 0, 255);
+
+        if (MathUtils::sign(duty) == 1.0)
         {
             analogWrite(enable_pin, pwm);
 
@@ -30,7 +32,7 @@ namespace MotorUtils
             return;
         }
 
-        if (MathUtils::sign(dutycycle) == -1.0)
+        if (MathUtils::sign(duty) == -1.0)
         {
             analogWrite(enable_pin, pwm);
 
@@ -65,5 +67,15 @@ namespace MotorUtils
     float Motor::get()
     {
         return (float)map(get_raw_pwm(), 0, 255, 0, 1000) / 1000;
+    }
+
+    bool Motor::is_inverted()
+    {
+        return inverted;
+    }
+
+    void Motor::set_inverted(bool inverted)
+    {
+        this->inverted = inverted;
     }
 }

@@ -5,20 +5,32 @@
 
 void Operations::req_angle(Servo *servo, int angle)
 {
-    while (servo->read() >= angle)
-    {
-        servo->write(angle);
+    servo->write(angle);
 
-        delay(1);
-    };
+    delay(1000);
 }
 
-const float distance_threshold = 800.0f;
-const float reroute_distance_threshold = 500.0f;
+bool last_check = false;
+
+void Operations::periodic_check(Servo *servo)
+{
+    if (last_check)
+    {
+        req_angle(servo, 60);
+
+        last_check = false;
+    }
+    else
+    {
+        req_angle(servo, 120);
+
+        last_check = true;
+    }
+}
 
 float Operations::get_reroute_rotation(SensorUtils::UltraSonicSensor *ultra, Servo *servo)
 {
-    float rotation = 2.5;
+    float rotation = 20.0;
 
     req_angle(servo, 0);
     float left_distance = ultra->get_distance();
@@ -34,9 +46,12 @@ float Operations::get_reroute_rotation(SensorUtils::UltraSonicSensor *ultra, Ser
     return rotation;
 }
 
+const float distance_threshold = 800.0f;
+const float reroute_distance_threshold = 150.0f;
+
 // cm/s
-const float full_speed = 500.0f;
-const float slow_speed = 250.0f;
+const float full_speed = 1000.0f;
+const float slow_speed = 150.0f;
 
 Kinematics::Velocity Operations::get_drive_velocity(SensorUtils::UltraSonicSensor *ultra, Servo *servo)
 {
@@ -50,7 +65,7 @@ Kinematics::Velocity Operations::get_drive_velocity(SensorUtils::UltraSonicSenso
         float rotation = get_reroute_rotation(ultra, servo);
 
         return Kinematics::Velocity{
-            1.2 * (-distance * 10), 0.0f, rotation};
+            1.2 * (-distance), 0.0f, rotation};
     }
 
     if (past_threshold)

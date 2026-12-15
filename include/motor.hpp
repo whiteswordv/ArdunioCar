@@ -10,6 +10,7 @@ namespace MotorUtils
         const uint8_t input_pin_one;
         const uint8_t input_pin_two;
         const float conversion_factor;
+        bool inverted = false;
 
     public:
         Motor(const float conversion, const uint8_t enable_pin, uint8_t input_pin_one, const uint8_t input_pin_two);
@@ -25,6 +26,10 @@ namespace MotorUtils
         float get(void);
 
         int get_raw_pwm(void);
+
+        bool is_inverted(void);
+
+        void set_inverted(bool inverted);
     };
 
     // class Servo
