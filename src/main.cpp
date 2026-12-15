@@ -44,11 +44,8 @@ void setup(void)
 
 void loop(void)
 {
-    // Kinematics::Velocity v = Operations::get_drive_velocity(ultra, servo);
+    Kinematics::Velocity v = Operations::get_drive_velocity(ultra, servo);
 
-    // drive.drive(v);
-    // drive.update();
-
-    left_motor->set(1.0);
-    right_motor->set(1.0);
+    drive.drive(v);
+    drive.update();
 }
